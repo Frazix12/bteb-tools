@@ -1,9 +1,9 @@
-import type { DocumentType } from "#/features/documents/types";
 import type {
 	CoverPageData,
 	DocumentData,
 	IndexSheetData,
-} from "#/orpc/schemas/document";
+} from "../documents/schema";
+import type { DocumentType } from "../documents/types";
 
 interface BasePreset<TType extends DocumentType, TData extends DocumentData> {
 	slug: string;

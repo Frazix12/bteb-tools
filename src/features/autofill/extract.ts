@@ -1,12 +1,11 @@
-import { chat } from "@tanstack/ai";
-import { createGeminiChat, type GeminiTextModel } from "@tanstack/ai-gemini";
+import type { GeminiTextModel } from "@tanstack/ai-gemini";
 import { z } from "zod";
 import {
 	type GeminiKeyPool,
 	GeminiKeyUnavailableError,
 	geminiSafeFailureMetadata,
-} from "#/features/ai-keys/key-pool";
-import type { DocumentType } from "#/features/documents/types";
+} from "../ai-keys/key-pool";
+import type { DocumentType } from "../documents/types";
 import type { AiGenerationUsage } from "./pricing";
 import { buildAutofillPrompt } from "./prompts";
 
@@ -295,67 +294,7 @@ export function createGeminiAutofillGenerator({
 	};
 }
 
-let defaultGenerator: Promise<AutofillGenerator> | undefined;
-async function getDefaultGeminiGenerator(): Promise<AutofillGenerator> {
-	defaultGenerator ??= (async () => {
-		const { env } = await import("#/env");
-		const { classifyGeminiError } = await import(
-			"#/features/ai-keys/gemini-errors"
-		);
-		const { createGeminiKeyPool } = await import("#/features/ai-keys/key-pool");
-		const { createProductionGeminiCredentialValidator } = await import(
-			"#/features/ai-keys/gemini-validation"
-		);
-		const { drizzleAiKeyRepository } = await import(
-			"#/features/ai-keys/repository"
-		);
-		const pool = createGeminiKeyPool({
-			repo: drizzleAiKeyRepository,
-			getFallbackKey: () => env.GEMINI_API_KEY,
-			now: () => new Date(),
-			classifier: classifyGeminiError,
-			validateCredential: createProductionGeminiCredentialValidator(
-				env.GEMINI_MODEL,
-			),
-		});
-		return createGeminiAutofillGenerator({
-			pool,
-			model: env.GEMINI_MODEL,
-			createAdapter: createGeminiChat,
-			runChat: (adapter, { prompt, schema }, onUsage) =>
-				chat({
-					adapter: adapter as ReturnType<typeof createGeminiChat>,
-					messages: [{ role: "user", content: prompt }],
-					outputSchema: schema,
-					middleware: [
-						{
-							name: "capture-usage",
-							onUsage: (_context, info) =>
-								onUsage(info.promptTokens, info.completionTokens),
-						},
-					],
-				}),
-		});
-	})();
-	return defaultGenerator;
-}
-
-const geminiGenerate: AutofillGenerator = async (request) => {
-	try {
-		return await (await getDefaultGeminiGenerator())(request);
-	} catch (error) {
-		if (error instanceof ProviderAutofillError) throw error;
-		throw new ProviderAutofillError(
-			typeof error === "object" && error !== null
-				? failedAttemptUsage.get(error)
-				: undefined,
-		);
-	}
-};
-
-export function createAutofillExtractor(
-	generate: AutofillGenerator = geminiGenerate,
-) {
+export function createAutofillExtractor(generate: AutofillGenerator) {
 	return async (type: DocumentType, text: string): Promise<AutofillResult> => {
 		const validationSchema =
 			type === "index_sheet"
@@ -407,5 +346,3 @@ export function createAutofillExtractor(
 		return { type, patch, extractedFieldCount, warnings: [], usage };
 	};
 }
-
-export const extractAutofill = createAutofillExtractor();

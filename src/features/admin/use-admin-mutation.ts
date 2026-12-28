@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { normalizeConvexError } from "#/lib/convex-error";
 import type { Message } from "./types";
 
 function isStringRecord(value: unknown): value is Record<string, string> {
@@ -56,12 +57,14 @@ export function useAdminMutation<TAction>({
 			await invalidate(queryClient);
 			setMessage({ text: successMessage });
 		},
-		onError: (error) =>
+		onError: (error) => {
+			const normalized = normalizeConvexError(error);
 			setMessage({
 				error: true,
-				text: error instanceof Error ? error.message : "The action failed.",
-				fields: fieldErrors(error),
-			}),
+				text: normalized.message || "The action failed.",
+				fields: fieldErrors(normalized),
+			});
+		},
 	});
 	return { mutate: mutation.mutate, isPending: mutation.isPending, message };
 }

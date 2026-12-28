@@ -1,4 +1,4 @@
-import type { DocumentType } from "#/features/documents/types";
+import type { DocumentType } from "../documents/types";
 
 const rules = `Extract only facts explicitly present in the pasted text.
 Omit unknown fields instead of guessing or filling defaults.

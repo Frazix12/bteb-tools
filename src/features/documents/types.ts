@@ -2,6 +2,6 @@ export type {
 	CoverPageData,
 	DocumentData,
 	IndexSheetData,
-} from "#/orpc/schemas/document";
+} from "#/features/documents/schema";
 
 export type DocumentType = "index_sheet" | "cover_page";

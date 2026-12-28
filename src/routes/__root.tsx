@@ -1,3 +1,5 @@
+import { ConvexBetterAuthProvider } from "@convex-dev/better-auth/react";
+import type { ConvexQueryClient } from "@convex-dev/react-query";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
@@ -6,8 +8,11 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { createServerFn } from "@tanstack/react-start";
 import { THEME_INIT_SCRIPT } from "#/features/theme/theme";
 import { ThemeProvider } from "#/features/theme/theme-provider";
+import { authClient } from "#/lib/auth-client";
+import { getToken } from "#/lib/auth-server";
 import previewCss from "../features/preview/preview.css?url";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import TanstackQueryProvider from "../integrations/tanstack-query/root-provider";
@@ -15,9 +20,19 @@ import appCss from "../styles.css?url";
 
 interface MyRouterContext {
 	queryClient: QueryClient;
+	convexQueryClient: ConvexQueryClient;
 }
 
+const getAuth = createServerFn({ method: "GET" }).handler(async () => {
+	return (await getToken()) ?? null;
+});
+
 export const Route = createRootRouteWithContext<MyRouterContext>()({
+	beforeLoad: async ({ context }) => {
+		const token = await getAuth();
+		if (token) context.convexQueryClient.serverHttpClient?.setAuth(token);
+		return { isAuthenticated: Boolean(token), token };
+	},
 	head: () => ({
 		meta: [
 			{
@@ -58,6 +73,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const { convexQueryClient, token } = Route.useRouteContext();
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
@@ -69,9 +85,15 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]"
 				suppressHydrationWarning
 			>
-				<TanstackQueryProvider>
-					<ThemeProvider>{children}</ThemeProvider>
-				</TanstackQueryProvider>
+				<ConvexBetterAuthProvider
+					authClient={authClient}
+					client={convexQueryClient.convexClient}
+					initialToken={token}
+				>
+					<TanstackQueryProvider>
+						<ThemeProvider>{children}</ThemeProvider>
+					</TanstackQueryProvider>
+				</ConvexBetterAuthProvider>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

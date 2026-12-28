@@ -14,12 +14,10 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiSplatRouteImport } from './routes/api.$'
 import { Route as AuthPresetsRouteImport } from './routes/_auth/presets'
 import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
 import { Route as AuthAdminRouteImport } from './routes/_auth/admin'
 import { Route as AuthAdminIndexRouteImport } from './routes/_auth/admin/index'
-import { Route as ApiRpcSplatRouteImport } from './routes/api.rpc.$'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AuthIndexSheetNewRouteImport } from './routes/_auth/index-sheet/new'
 import { Route as AuthIndexSheetIdRouteImport } from './routes/_auth/index-sheet/$id'
@@ -55,11 +53,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiSplatRoute = ApiSplatRouteImport.update({
-  id: '/api/$',
-  path: '/api/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthPresetsRoute = AuthPresetsRouteImport.update({
   id: '/presets',
   path: '/presets',
@@ -79,11 +72,6 @@ const AuthAdminIndexRoute = AuthAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthAdminRoute,
-} as any)
-const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
-  id: '/api/rpc/$',
-  path: '/api/rpc/$',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -144,7 +132,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthAdminRouteWithChildren
   '/dashboard': typeof AuthDashboardRoute
   '/presets': typeof AuthPresetsRoute
-  '/api/$': typeof ApiSplatRoute
   '/admin/ai-keys': typeof AuthAdminAiKeysRoute
   '/admin/documents': typeof AuthAdminDocumentsRoute
   '/admin/presets': typeof AuthAdminPresetsRoute
@@ -155,7 +142,6 @@ export interface FileRoutesByFullPath {
   '/index-sheet/$id': typeof AuthIndexSheetIdRoute
   '/index-sheet/new': typeof AuthIndexSheetNewRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/rpc/$': typeof ApiRpcSplatRoute
   '/admin/': typeof AuthAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -165,7 +151,6 @@ export interface FileRoutesByTo {
   '/visual-fixtures': typeof VisualFixturesRoute
   '/dashboard': typeof AuthDashboardRoute
   '/presets': typeof AuthPresetsRoute
-  '/api/$': typeof ApiSplatRoute
   '/admin/ai-keys': typeof AuthAdminAiKeysRoute
   '/admin/documents': typeof AuthAdminDocumentsRoute
   '/admin/presets': typeof AuthAdminPresetsRoute
@@ -176,7 +161,6 @@ export interface FileRoutesByTo {
   '/index-sheet/$id': typeof AuthIndexSheetIdRoute
   '/index-sheet/new': typeof AuthIndexSheetNewRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/rpc/$': typeof ApiRpcSplatRoute
   '/admin': typeof AuthAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -189,7 +173,6 @@ export interface FileRoutesById {
   '/_auth/admin': typeof AuthAdminRouteWithChildren
   '/_auth/dashboard': typeof AuthDashboardRoute
   '/_auth/presets': typeof AuthPresetsRoute
-  '/api/$': typeof ApiSplatRoute
   '/_auth/admin/ai-keys': typeof AuthAdminAiKeysRoute
   '/_auth/admin/documents': typeof AuthAdminDocumentsRoute
   '/_auth/admin/presets': typeof AuthAdminPresetsRoute
@@ -200,7 +183,6 @@ export interface FileRoutesById {
   '/_auth/index-sheet/$id': typeof AuthIndexSheetIdRoute
   '/_auth/index-sheet/new': typeof AuthIndexSheetNewRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/rpc/$': typeof ApiRpcSplatRoute
   '/_auth/admin/': typeof AuthAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -213,7 +195,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/presets'
-    | '/api/$'
     | '/admin/ai-keys'
     | '/admin/documents'
     | '/admin/presets'
@@ -224,7 +205,6 @@ export interface FileRouteTypes {
     | '/index-sheet/$id'
     | '/index-sheet/new'
     | '/api/auth/$'
-    | '/api/rpc/$'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -234,7 +214,6 @@ export interface FileRouteTypes {
     | '/visual-fixtures'
     | '/dashboard'
     | '/presets'
-    | '/api/$'
     | '/admin/ai-keys'
     | '/admin/documents'
     | '/admin/presets'
@@ -245,7 +224,6 @@ export interface FileRouteTypes {
     | '/index-sheet/$id'
     | '/index-sheet/new'
     | '/api/auth/$'
-    | '/api/rpc/$'
     | '/admin'
   id:
     | '__root__'
@@ -257,7 +235,6 @@ export interface FileRouteTypes {
     | '/_auth/admin'
     | '/_auth/dashboard'
     | '/_auth/presets'
-    | '/api/$'
     | '/_auth/admin/ai-keys'
     | '/_auth/admin/documents'
     | '/_auth/admin/presets'
@@ -268,7 +245,6 @@ export interface FileRouteTypes {
     | '/_auth/index-sheet/$id'
     | '/_auth/index-sheet/new'
     | '/api/auth/$'
-    | '/api/rpc/$'
     | '/_auth/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -278,9 +254,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
   VisualFixturesRoute: typeof VisualFixturesRoute
-  ApiSplatRoute: typeof ApiSplatRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiRpcSplatRoute: typeof ApiRpcSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -320,13 +294,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/$': {
-      id: '/api/$'
-      path: '/api/$'
-      fullPath: '/api/$'
-      preLoaderRoute: typeof ApiSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_auth/presets': {
       id: '/_auth/presets'
       path: '/presets'
@@ -354,13 +321,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthAdminIndexRouteImport
       parentRoute: typeof AuthAdminRoute
-    }
-    '/api/rpc/$': {
-      id: '/api/rpc/$'
-      path: '/api/rpc/$'
-      fullPath: '/api/rpc/$'
-      preLoaderRoute: typeof ApiRpcSplatRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -485,9 +445,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
   VisualFixturesRoute: VisualFixturesRoute,
-  ApiSplatRoute: ApiSplatRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-  ApiRpcSplatRoute: ApiRpcSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

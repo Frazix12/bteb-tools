@@ -1,5 +1,5 @@
+import type { CoverPageData } from "#/features/documents/schema";
 import { A4Page } from "#/features/preview/a4-page";
-import type { CoverPageData } from "#/orpc/schemas/document";
 import { deriveAssignmentHeading } from "./derive-heading";
 
 const DetailRows = ({ rows }: { rows: [string, string][] }) => (

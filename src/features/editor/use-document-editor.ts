@@ -1,15 +1,21 @@
+import { useConvex } from "@convex-dev/react-query";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { createBlankCoverPage } from "#/features/cover-page/defaults";
 import { inlineLogoStorage } from "#/features/cover-page/logo-storage";
 import {
-	createDocumentMutationOptions,
+	documentCacheActions,
 	documentOptions,
-	updateDocumentMutationOptions,
+	skippedDocumentOptions,
 } from "#/features/documents/queries";
+import type {
+	CoverPageData,
+	IndexSheetData,
+} from "#/features/documents/schema";
 import { createBlankIndexSheet } from "#/features/index-sheet/defaults";
-import type { CoverPageData, IndexSheetData } from "#/orpc/schemas/document";
+import { normalizeConvexError } from "#/lib/convex-error";
+import { api } from "../../../convex/_generated/api";
 
 const isoDate = z.iso.date();
 const isoDateTime = z.iso.datetime();
@@ -68,16 +74,34 @@ export function prepareCoverPageWrite(data: Partial<CoverPageData>) {
 export function useIndexSheetDocument(id?: string) {
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
+	const convex = useConvex();
+	const cache = documentCacheActions(queryClient);
 	const documentQuery = useQuery({
-		...documentOptions(
-			id ?? "00000000-0000-4000-8000-000000000000",
-			"index_sheet",
-		),
-		enabled: Boolean(id),
+		...(id ? documentOptions(id, "index_sheet") : skippedDocumentOptions()),
 		retry: false,
 	});
-	const create = useMutation(createDocumentMutationOptions(queryClient));
-	const update = useMutation(updateDocumentMutationOptions(queryClient));
+	const create = useMutation({
+		mutationFn: async (input: ReturnType<typeof prepareIndexSheetWrite>) => {
+			try {
+				return await convex.mutation(api.documents.create, input);
+			} catch (error) {
+				throw normalizeConvexError(error);
+			}
+		},
+		onSuccess: (document) => cache.saved(document),
+	});
+	const update = useMutation({
+		mutationFn: async (
+			input: ReturnType<typeof prepareIndexSheetWrite> & { id: string },
+		) => {
+			try {
+				return await convex.mutation(api.documents.update, input);
+			} catch (error) {
+				throw normalizeConvexError(error);
+			}
+		},
+		onSuccess: (document) => cache.saved(document),
+	});
 	const save = async (data: IndexSheetData) => {
 		const input = prepareIndexSheetWrite(data);
 		if (id) return update.mutateAsync({ ...input, id });
@@ -99,16 +123,34 @@ export function useIndexSheetDocument(id?: string) {
 export function useCoverPageDocument(id?: string) {
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
+	const convex = useConvex();
+	const cache = documentCacheActions(queryClient);
 	const documentQuery = useQuery({
-		...documentOptions(
-			id ?? "00000000-0000-4000-8000-000000000000",
-			"cover_page",
-		),
-		enabled: Boolean(id),
+		...(id ? documentOptions(id, "cover_page") : skippedDocumentOptions()),
 		retry: false,
 	});
-	const create = useMutation(createDocumentMutationOptions(queryClient));
-	const update = useMutation(updateDocumentMutationOptions(queryClient));
+	const create = useMutation({
+		mutationFn: async (input: ReturnType<typeof prepareCoverPageWrite>) => {
+			try {
+				return await convex.mutation(api.documents.create, input);
+			} catch (error) {
+				throw normalizeConvexError(error);
+			}
+		},
+		onSuccess: (document) => cache.saved(document),
+	});
+	const update = useMutation({
+		mutationFn: async (
+			input: ReturnType<typeof prepareCoverPageWrite> & { id: string },
+		) => {
+			try {
+				return await convex.mutation(api.documents.update, input);
+			} catch (error) {
+				throw normalizeConvexError(error);
+			}
+		},
+		onSuccess: (document) => cache.saved(document),
+	});
 	const save = async (data: CoverPageData) => {
 		const input = prepareCoverPageWrite(data);
 		if (id) return update.mutateAsync({ ...input, id });

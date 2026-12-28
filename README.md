@@ -1,8 +1,3 @@
-> [!WARNING]
-> **Hosted Version Currently Unavailable**
->
-> The hosted version of this project is currently down and may not be accessible. You can still explore the source code in this repository.
-
 # BTEB Sheet Generator
 
 A Bun-powered TanStack Start application for creating, saving, and printing BTEB-style index sheets and cover pages. Documents are private to each authenticated user, and optional Gemini autofill always requires review before it changes a draft.
@@ -11,9 +6,8 @@ A Bun-powered TanStack Start application for creating, saving, and printing BTEB
 
 - Bun, TanStack Start/Router/Query/Form
 - Shadcn UI, Tailwind CSS
-- Better Auth
-- PostgreSQL, Drizzle ORM
-- oRPC
+- Convex for the database, server functions, and actions
+- Better Auth via `@convex-dev/better-auth` (Google OAuth, user/admin roles)
 - Gemini Flash autofill
 - Vitest and Playwright
 
@@ -22,60 +16,96 @@ A Bun-powered TanStack Start application for creating, saving, and printing BTEB
 Install dependencies:
 
 ```bash
-pnpm install
+bun install
 ```
 
-Copy `.env.example` to `.env.local`. The required authentication settings are:
+Copy `.env.example` to `.env.local`, then configure Convex. The CLI writes
+`CONVEX_DEPLOYMENT`, `VITE_CONVEX_URL`, and `VITE_CONVEX_SITE_URL` for the
+selected deployment:
 
-```env
-DATABASE_URL=postgresql://...
-BETTER_AUTH_SECRET=at-least-32-characters
-BETTER_AUTH_URL=http://localhost:3000
-GOOGLE_CLIENT_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
-BOOTSTRAP_ADMIN_EMAIL=frazixgaming22@gmail.com
-GEMINI_API_KEY=optional
-GEMINI_MODEL=gemini-3.1-flash-lite
+```bash
+bunx convex dev --once
+```
+
+Set the server-side secrets and settings on the Convex deployment (these are not
+read from the browser):
+
+```bash
+bunx convex env set BETTER_AUTH_SECRET=at-least-32-characters
+bunx convex env set SITE_URL=http://localhost:3000
+bunx convex env set GOOGLE_CLIENT_ID=your-google-client-id
+bunx convex env set GOOGLE_CLIENT_SECRET=your-google-client-secret
+bunx convex env set BOOTSTRAP_ADMIN_EMAIL=frazixgaming22@gmail.com
+bunx convex env set GEMINI_API_KEY=optional
+bunx convex env set GEMINI_MODEL=gemini-3.1-flash-lite
+bunx convex env set AI_KEY_ENCRYPTION_SECRET=at-least-32-characters
 ```
 
 In Google Cloud, register the Better Auth callback URL by appending
-`/api/auth/callback/google` to `BETTER_AUTH_URL`. For the local value above, the
-exact authorized redirect URI is `http://localhost:3000/api/auth/callback/google`.
-The bootstrap email receives the admin role when that Google account signs in.
+`/api/auth/callback/google` to `SITE_URL`. For the local value above, the exact
+authorized redirect URI is `http://localhost:3000/api/auth/callback/google`. The
+bootstrap email receives the admin role when that Google account signs in.
 
-Apply committed migrations, idempotently seed the three built-in presets, and
-start the app:
+Idempotently seed the three built-in presets and start the app:
 
 ```bash
-pnpm db:migrate
-pnpm db:seed
-pnpm dev
+bun run db:seed
+bun run dev
 ```
 
-Run `pnpm db:seed` after every deployment migration; its slug-based upserts make
-repeat runs safe. AI usage and cost reporting begins after the usage migration is
-applied. Costs are estimates calculated from the versioned model pricing stored
-by the application, not provider invoices; activity before migration is absent.
+Run `bun run db:seed` after connecting to a fresh deployment; its slug-based
+upserts make repeat runs safe. AI usage and cost reporting stores events in
+Convex. Costs are estimates calculated from versioned model pricing stored by
+the application, not provider invoices.
+
+## Production deployment
+
+Production uses the Convex production deployment (`jovial-iguana-932`) and the
+Vercel project `bteb-tool`. `vercel.json` runs `bunx convex deploy --cmd 'bun run build'`
+so each production build deploys the Convex functions before building the app.
+
+Set these variables in the Vercel Production environment:
+
+```env
+CONVEX_DEPLOY_KEY=... # production deploy key from `bunx convex deployment token create vercel-prod --prod`
+VITE_CONVEX_URL=https://jovial-iguana-932.convex.cloud
+VITE_CONVEX_SITE_URL=https://jovial-iguana-932.convex.site
+VITE_APP_TITLE=BTEB Sheet Generator
+VITE_SITE_URL=https://bteb-tool-code-with-frazixs-projects.vercel.app
+BOOTSTRAP_ADMIN_EMAIL=frazixgaming22@gmail.com
+```
+
+The server-side secrets and settings (Better Auth, Google OAuth, Gemini, and AI
+key encryption) are configured on the Convex production deployment with
+`bunx convex env set KEY VALUE --prod`; `SITE_URL` there must be
+`https://bteb-tool-code-with-frazixs-projects.vercel.app`. Register
+`https://bteb-tool-code-with-frazixs-projects.vercel.app/api/auth/callback/google`
+as an authorized Google OAuth redirect URI as well. After deploying to a fresh
+Convex production deployment, seed presets once with
+`bunx convex run presets:seed --prod`.
 
 ## Verification
 
 ```bash
-pnpm test
-pnpm test:visual
-pnpm check
-pnpm exec tsc --noEmit
-pnpm build
+bun run test
+bun run test:visual
+bun run check
+bun x tsc --noEmit
+bun run build
 ```
 
 Install Chromium once before running visual tests on a new machine:
 
 ```bash
-pnpm exec playwright install chromium
+bun x playwright install chromium
 ```
 
-The visual suite runs deterministic, development-only preview fixtures and checks exact A4 print geometry and committed screenshots. The `/visual-fixtures` route returns not found in production builds.
+The visual suite runs deterministic, development-only preview fixtures and checks exact A4 print geometry and committed screenshots. The `/visual-fixtures` route returns not found in production builds. Playwright global setup seeds Convex with fixture users and sessions, then removes them in global teardown.
 
-## Database changes
+## Backend changes
 
-Generate migrations with `pnpm db:generate`; apply them with `pnpm db:migrate`.
-Do not use `db:push` against production.
+Convex schema, queries, mutations, actions, and the Better Auth component live in
+`convex/`. Run `bunx convex dev` while developing so schema and generated API
+types stay in sync with the deployment. The schema in
+`convex/betterAuth/schema.ts` follows the local Better Auth component install;
+update it and regenerate types when Better Auth fields change.

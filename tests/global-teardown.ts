@@ -1,14 +1,19 @@
-import pg from "pg";
+import { execFileSync } from "node:child_process";
+import { config } from "dotenv";
 import { AUTH_FIXTURE } from "./auth-fixture";
-import { DATABASE_URL } from "./test-database";
+
+config({ path: [".env.local", ".env"] });
 
 export default async function globalTeardown() {
-	const pool = new pg.Pool({ connectionString: DATABASE_URL });
-	try {
-		await pool.query('delete from "user" where email like $1', [
-			`%${AUTH_FIXTURE.emailSuffix}`,
-		]);
-	} finally {
-		await pool.end();
-	}
+	execFileSync(
+		"bun",
+		[
+			"x",
+			"convex",
+			"run",
+			"testing:deletePlaywright",
+			JSON.stringify({ suffix: AUTH_FIXTURE.emailSuffix }),
+		],
+		{ stdio: "inherit", env: process.env },
+	);
 }

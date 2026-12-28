@@ -1,12 +1,10 @@
-import { ORPCError } from "@orpc/server";
-
 import { getBootstrapAdminEmail } from "#/config/bootstrap-admin";
 
 type RoleHolder = { role?: string | null };
 
 export function assertAdminUser(user: RoleHolder): void {
 	if (user.role !== "admin") {
-		throw new ORPCError("FORBIDDEN", { message: "FORBIDDEN" });
+		throw new Error("FORBIDDEN");
 	}
 }
 

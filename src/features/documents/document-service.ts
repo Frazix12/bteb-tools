@@ -1,10 +1,6 @@
-import type { DocumentData } from "#/orpc/schemas/document";
-import {
-	CoverPageDataSchema,
-	IndexSheetDataSchema,
-} from "#/orpc/schemas/document";
-
 import { inlineLogoStorage } from "../cover-page/logo-storage";
+import type { DocumentData } from "./schema";
+import { CoverPageDataSchema, IndexSheetDataSchema } from "./schema";
 import type { DocumentType } from "./types";
 
 export type DocumentRecord = {
@@ -47,7 +43,7 @@ export class DocumentNotFoundError extends Error {
 	}
 }
 
-function validateWrite(input: DocumentWrite): DocumentWrite {
+export function validateWrite(input: DocumentWrite): DocumentWrite {
 	if (input.type === "index_sheet") {
 		const data = IndexSheetDataSchema.safeParse(input.data);
 		if (!data.success || input.logoDataUrl) {
@@ -70,7 +66,7 @@ function validateWrite(input: DocumentWrite): DocumentWrite {
 	return { ...input, data: data.data, logoDataUrl };
 }
 
-function validateRecord(record: DocumentRecord) {
+export function validateRecord(record: DocumentRecord) {
 	try {
 		return { ...record, ...validateWrite(record) };
 	} catch (error) {

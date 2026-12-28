@@ -1,9 +1,12 @@
 import { z } from "zod";
-import type { CoverPageData, IndexSheetData } from "#/orpc/schemas/document";
+import type {
+	CoverPageData,
+	IndexSheetData,
+} from "#/features/documents/schema";
 import {
 	CoverPageDataSchema,
 	IndexSheetDataSchema,
-} from "#/orpc/schemas/document";
+} from "#/features/documents/schema";
 
 const emptyString = z.string().catch("");
 const legacyIndexSchema = z.object({

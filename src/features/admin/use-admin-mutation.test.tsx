@@ -79,7 +79,7 @@ test("shows mutation errors and does not invalidate", async () => {
 	await waitFor(() => expect(screen.getByText("Denied")).toBeTruthy());
 	expect(invalidate).not.toHaveBeenCalled();
 });
-test("preserves oRPC field errors for labelled form inputs", async () => {
+test("preserves Convex field errors for labelled form inputs", async () => {
 	setup(async () => {
 		throw Object.assign(new Error("Invalid preset"), {
 			data: {

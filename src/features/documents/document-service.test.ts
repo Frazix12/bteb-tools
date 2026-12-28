@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import type { IndexSheetData } from "#/orpc/schemas/document";
+import type { IndexSheetData } from "#/features/documents/schema";
 import type { DocumentRecord } from "./document-service";
 import {
 	createDocumentService,

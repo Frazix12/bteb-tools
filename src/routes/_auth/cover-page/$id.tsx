@@ -3,9 +3,9 @@ import { useState } from "react";
 import { requireSession } from "#/features/auth/require-session";
 import { CoverPageEditor } from "#/features/cover-page/cover-page-editor";
 import { inlineLogoStorage } from "#/features/cover-page/logo-storage";
+import type { CoverPageData } from "#/features/documents/schema";
 import { useCoverPageDocument } from "#/features/editor/use-document-editor";
 import { useUnsavedWarning } from "#/features/editor/use-unsaved-warning";
-import type { CoverPageData } from "#/orpc/schemas/document";
 
 export const Route = createFileRoute("/_auth/cover-page/$id")({
 	beforeLoad: ({ location }) => requireSession(location.href),

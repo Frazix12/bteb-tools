@@ -1,8 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequestHeaders } from "@tanstack/react-start/server";
+import { fetchAuthQuery } from "#/lib/auth-server";
+import { api } from "../../../convex/_generated/api";
 
-import { getSession } from "#/lib/session";
-
-export const getCurrentSession = createServerFn({ method: "GET" }).handler(() =>
-	getSession(getRequestHeaders()),
+export const getCurrentSession = createServerFn({ method: "GET" }).handler(
+	async () => {
+		const user = await fetchAuthQuery(api.auth.currentUser, {});
+		return user ? { user } : null;
+	},
 );

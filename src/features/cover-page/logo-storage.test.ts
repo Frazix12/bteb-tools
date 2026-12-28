@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import type { CoverPageData } from "#/orpc/schemas/document";
+import type { CoverPageData } from "#/features/documents/schema";
 
 import { createInlineLogoStorage } from "./logo-storage";
 

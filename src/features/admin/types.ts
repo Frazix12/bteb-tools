@@ -1,6 +1,9 @@
 import type { PublicAiKey } from "#/features/ai-keys/types";
+import type {
+	CoverPageData,
+	IndexSheetData,
+} from "#/features/documents/schema";
 import type { DocumentData, DocumentType } from "#/features/documents/types";
-import type { CoverPageData, IndexSheetData } from "#/orpc/schemas/document";
 export type AdminAiKey = PublicAiKey;
 export type Page<T> = {
 	items: T[];
@@ -13,7 +16,7 @@ export type AdminUser = {
 	name: string | null;
 	email: string;
 	role: "user" | "admin";
-	createdAt: Date;
+	createdAt: Date | number;
 	documentCount: number;
 	aiRequests: number;
 	inputTokens: number | string | null;
@@ -25,7 +28,7 @@ export type AdminDocument = {
 	title: string;
 	ownerEmail: string;
 	type: DocumentType;
-	updatedAt: Date;
+	updatedAt: Date | number;
 };
 export type SavedDocument = {
 	id: string;

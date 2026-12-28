@@ -1,17 +1,25 @@
 import { describe, expect, test } from "vitest";
-import { serverEnvSchema } from "./env-schema";
+import { z } from "zod";
+import { clientEnvSchema } from "./env-schema";
 
-describe("server environment schema", () => {
-	test("accepts encryption secrets of at least 32 characters", () => {
+const schema = z.object(clientEnvSchema);
+
+describe("client environment schema", () => {
+	test("accepts Convex deployment URLs", () => {
 		expect(
-			serverEnvSchema.AI_KEY_ENCRYPTION_SECRET.safeParse("a".repeat(32))
-				.success,
+			schema.safeParse({
+				VITE_CONVEX_URL: "https://example.convex.cloud",
+				VITE_CONVEX_SITE_URL: "https://example.convex.site",
+			}).success,
 		).toBe(true);
 	});
 
-	test("rejects short non-empty encryption secrets", () => {
+	test("requires valid Convex URLs", () => {
 		expect(
-			serverEnvSchema.AI_KEY_ENCRYPTION_SECRET.safeParse("too-short").success,
+			schema.safeParse({
+				VITE_CONVEX_URL: "not-a-url",
+				VITE_CONVEX_SITE_URL: "https://example.convex.site",
+			}).success,
 		).toBe(false);
 	});
 });

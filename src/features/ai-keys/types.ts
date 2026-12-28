@@ -11,11 +11,11 @@ export type PublicAiKey = {
 	maskedSuffix: string;
 	enabled: boolean;
 	validationStatus: AiKeyValidationStatus;
-	cooldownUntil: Date | null;
-	lastCheckedAt: Date | null;
-	lastUsedAt: Date | null;
-	lastSuccessAt: Date | null;
-	lastFailureAt: Date | null;
+	cooldownUntil: Date | number | null;
+	lastCheckedAt: Date | number | null;
+	lastUsedAt: Date | number | null;
+	lastSuccessAt: Date | number | null;
+	lastFailureAt: Date | number | null;
 	failureCode: string | null;
 	failureMessage: string | null;
 };

@@ -3,7 +3,7 @@ import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
 import { Switch } from "#/components/ui/switch";
-import type { IndexSheetData } from "#/orpc/schemas/document";
+import type { IndexSheetData } from "#/features/documents/schema";
 import { formatIndexDate } from "./format-date";
 import { type RowDraft, RowEditor } from "./row-editor";
 

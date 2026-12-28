@@ -1,4 +1,4 @@
-import type { CoverPageData } from "#/orpc/schemas/document";
+import type { CoverPageData } from "#/features/documents/schema";
 
 export function createBlankCoverPage(): CoverPageData {
 	return {

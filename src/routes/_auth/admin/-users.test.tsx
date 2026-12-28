@@ -52,8 +52,8 @@ vi.mock("#/features/admin/admin-page", () => ({
 vi.mock("#/features/admin/bootstrap-admin-email", () => ({
 	getAdminBootstrapEmail: mocks.getAdminBootstrapEmail,
 }));
-vi.mock("#/orpc/client", () => ({
-	orpc: { admin: { users: { setRole: { call: vi.fn() } } } },
+vi.mock("@convex-dev/react-query", () => ({
+	useConvex: () => ({ mutation: vi.fn() }),
 }));
 
 import { Route, usersLoader } from "./users";

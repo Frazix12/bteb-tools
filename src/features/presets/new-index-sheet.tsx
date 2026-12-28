@@ -7,13 +7,13 @@ import {
 	TriangleAlert,
 } from "lucide-react";
 import { useState } from "react";
+import type { IndexSheetData } from "#/features/documents/schema";
 import { useIndexSheetDocument } from "#/features/editor/use-document-editor";
 import { useUnsavedWarning } from "#/features/editor/use-unsaved-warning";
 import { createBlankIndexSheet } from "#/features/index-sheet/defaults";
 import { IndexSheetEditor } from "#/features/index-sheet/index-sheet-editor";
 import { isPresetNotFoundError } from "#/features/presets/preset-error";
 import { presetQueryOptions } from "#/features/presets/queries";
-import type { IndexSheetData } from "#/orpc/schemas/document";
 
 export function NewIndexSheet({
 	preset,

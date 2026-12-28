@@ -9,11 +9,11 @@ import {
 import { useState } from "react";
 import { CoverPageEditor } from "#/features/cover-page/cover-page-editor";
 import { createBlankCoverPage } from "#/features/cover-page/defaults";
+import type { CoverPageData } from "#/features/documents/schema";
 import { useCoverPageDocument } from "#/features/editor/use-document-editor";
 import { useUnsavedWarning } from "#/features/editor/use-unsaved-warning";
 import { isPresetNotFoundError } from "#/features/presets/preset-error";
 import { presetQueryOptions } from "#/features/presets/queries";
-import type { CoverPageData } from "#/orpc/schemas/document";
 
 export function NewCoverPage({
 	preset,

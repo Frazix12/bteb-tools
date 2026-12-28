@@ -16,7 +16,7 @@ type Props = {
 	onValidate: (id: string) => void;
 	onValidateAll: () => void;
 };
-const date = (value: Date | null) =>
+const date = (value: Date | number | null) =>
 	value
 		? new Intl.DateTimeFormat("en-US", {
 				dateStyle: "medium",
@@ -24,7 +24,7 @@ const date = (value: Date | null) =>
 			}).format(value)
 		: "Never";
 const status = (key: AdminAiKey) =>
-	key.cooldownUntil && key.cooldownUntil > new Date()
+	key.cooldownUntil && new Date(key.cooldownUntil).getTime() > Date.now()
 		? "Cooling down"
 		: (
 				{

@@ -1,3 +1,4 @@
+import { useConvex } from "@convex-dev/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -12,11 +13,11 @@ import {
 	invalidateAdminPresets,
 	invalidateAdminSummary,
 } from "#/features/admin/admin-queries";
-import { documentListOptions } from "#/features/documents/queries";
 import { PresetsPanel } from "#/features/admin/presets-panel";
 import type { AdminPreset, PresetInput } from "#/features/admin/types";
 import { useAdminMutation } from "#/features/admin/use-admin-mutation";
-import { orpc } from "#/orpc/client";
+import { documentListOptions } from "#/features/documents/queries";
+import { api } from "../../../../convex/_generated/api";
 
 type PresetAction =
 	| { type: "create"; value: PresetInput }
@@ -28,28 +29,30 @@ export const Route = createFileRoute("/_auth/admin/presets")({
 	component: PresetsRoute,
 });
 
-function runAction(action: PresetAction) {
-	switch (action.type) {
-		case "create":
-			return orpc.admin.presets.create.call(action.value);
-		case "update":
-			return orpc.admin.presets.update.call({ id: action.id, ...action.value });
-		case "toggle":
-			return orpc.admin.presets.setEnabled.call({
-				id: action.id,
-				enabled: action.enabled,
-			});
-		case "delete":
-			return orpc.admin.presets.delete.call({ id: action.id });
-	}
-}
-
 function PresetsRoute() {
 	const [page, setPage] = useState(1);
+	const convex = useConvex();
 	const presets = useQuery(adminPresetsOptions(page));
 	const documents = useQuery(documentListOptions());
 	const action = useAdminMutation({
-		mutationFn: runAction,
+		mutationFn: (action: PresetAction) => {
+			switch (action.type) {
+				case "create":
+					return convex.mutation(api.admin.createPreset, action.value);
+				case "update":
+					return convex.mutation(api.admin.updatePreset, {
+						id: action.id,
+						...action.value,
+					});
+				case "toggle":
+					return convex.mutation(api.admin.setPresetEnabled, {
+						id: action.id,
+						enabled: action.enabled,
+					});
+				case "delete":
+					return convex.mutation(api.admin.deletePreset, { id: action.id });
+			}
+		},
 		invalidate: async (client) => {
 			await Promise.all([
 				invalidateAdminPresets(client),

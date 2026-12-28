@@ -40,7 +40,7 @@ test.describe("admin", () => {
 		await expect(page.locator("[data-metric]")).toHaveCount(5);
 	});
 
-	test("sees public presets seeded in PostgreSQL", async ({ page }) => {
+	test("sees public presets seeded in Convex", async ({ page }) => {
 		await page.goto("/admin/presets");
 		for (const [title, slug] of [
 			["ISTT Cover Page", "istt-cover-page"],

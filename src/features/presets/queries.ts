@@ -1,8 +1,11 @@
+import { convexQuery } from "@convex-dev/react-query";
 import type { DocumentType } from "#/features/documents/types";
-import { orpc } from "#/orpc/client";
+import { api } from "../../../convex/_generated/api";
 
-export const presetListQueryOptions = () =>
-	orpc.presets.list.queryOptions({ input: {} });
+export const presetListQueryOptions = () => convexQuery(api.presets.list, {});
 
 export const presetQueryOptions = (slug: string, type: DocumentType) =>
-	orpc.presets.getEnabled.queryOptions({ input: { slug, type } });
+	convexQuery(
+		api.presets.getEnabled,
+		slug ? { slug, type } : ("skip" as const),
+	);

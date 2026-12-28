@@ -1,3 +1,4 @@
+import { useConvex } from "@convex-dev/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -15,18 +16,19 @@ import {
 } from "#/features/admin/admin-queries";
 import { DataPanel } from "#/features/admin/data-panel";
 import { useAdminMutation } from "#/features/admin/use-admin-mutation";
-import { orpc } from "#/orpc/client";
+import { api } from "../../../../convex/_generated/api";
 
 export const Route = createFileRoute("/_auth/admin/documents")({
 	component: DocumentsRoute,
 });
 function DocumentsRoute() {
 	const [page, setPage] = useState(1);
+	const convex = useConvex();
 	const summary = useQuery(adminSummaryOptions());
 	const documents = useQuery(adminDocumentsOptions(page));
 	const action = useAdminMutation({
 		mutationFn: (input: { id: string }) =>
-			orpc.admin.data.deleteDocument.call(input),
+			convex.mutation(api.admin.deleteDocument, input),
 		invalidate: async (client) => {
 			await Promise.all([
 				invalidateAdminDocuments(client),

@@ -11,7 +11,7 @@ type Props = {
 	pending: boolean;
 	bootstrapEmail: string;
 };
-const joinedDate = (date: Date) =>
+const joinedDate = (date: Date | number) =>
 	new Intl.DateTimeFormat("en-US", {
 		dateStyle: "medium",
 		timeZone: "UTC",

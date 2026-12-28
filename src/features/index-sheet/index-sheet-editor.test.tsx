@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 const { extractMutation } = vi.hoisted(() => ({ extractMutation: vi.fn() }));
 vi.mock("#/features/autofill/queries", () => ({
-	autofillExtractMutationOptions: () => ({
+	useAutofillExtractMutationOptions: () => ({
 		mutationFn: extractMutation,
 	}),
 }));

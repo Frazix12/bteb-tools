@@ -14,7 +14,10 @@ import { Button } from "#/components/ui/button";
 import { Label } from "#/components/ui/label";
 import { Textarea } from "#/components/ui/textarea";
 import { SignInAction } from "#/features/auth/sign-in-action";
-import type { CoverPageData, IndexSheetData } from "#/orpc/schemas/document";
+import type {
+	CoverPageData,
+	IndexSheetData,
+} from "#/features/documents/schema";
 import type { AutofillResult } from "./extract";
 
 type Props = {

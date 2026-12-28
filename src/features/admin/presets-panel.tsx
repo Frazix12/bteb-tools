@@ -7,7 +7,7 @@ import { Textarea } from "#/components/ui/textarea";
 import {
 	CoverPageDataSchema,
 	IndexSheetDataSchema,
-} from "#/orpc/schemas/document";
+} from "#/features/documents/schema";
 import { AdminPanel, tableClass } from "./admin-ui";
 import { Confirm } from "./confirm";
 import type {

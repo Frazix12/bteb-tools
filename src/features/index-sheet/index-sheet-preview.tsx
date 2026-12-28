@@ -1,5 +1,5 @@
+import type { IndexSheetData } from "#/features/documents/schema";
 import { A4Page } from "#/features/preview/a4-page";
-import type { IndexSheetData } from "#/orpc/schemas/document";
 
 import { AutoFitExperimentName } from "./auto-fit-experiment-name";
 import { formatIndexDate } from "./format-date";

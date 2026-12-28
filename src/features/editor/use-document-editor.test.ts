@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { DocumentWriteSchema } from "#/orpc/schemas/document";
+import { DocumentWriteSchema } from "#/features/documents/schema";
 import {
 	prepareCoverPageWrite,
 	prepareIndexSheetWrite,

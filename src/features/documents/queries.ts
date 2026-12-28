@@ -1,36 +1,19 @@
+import { convexQuery } from "@convex-dev/react-query";
 import type { QueryClient } from "@tanstack/react-query";
-
-import { orpc } from "#/orpc/client";
+import { api } from "../../../convex/_generated/api";
 
 import { createDocumentCacheActions } from "./query-cache";
 import type { DocumentType } from "./types";
 
-export const documentListOptions = () =>
-	orpc.documents.list.queryOptions({ input: {} });
+export const documentListOptions = () => convexQuery(api.documents.list, {});
 export const documentOptions = (id: string, type: DocumentType) =>
-	orpc.documents.get.queryOptions({ input: { id, type } });
+	convexQuery(api.documents.get, { id, type });
+export const skippedDocumentOptions = () =>
+	convexQuery(api.documents.get, "skip");
 
-function cacheActions(queryClient: QueryClient) {
+export function documentCacheActions(queryClient: QueryClient) {
 	return createDocumentCacheActions(queryClient, {
-		list: orpc.documents.list.key(),
-		detail: (id, type) => orpc.documents.get.queryKey({ input: { id, type } }),
+		list: documentListOptions().queryKey,
+		detail: (id, type) => documentOptions(id, type).queryKey,
 	});
 }
-
-export const createDocumentMutationOptions = (queryClient: QueryClient) =>
-	orpc.documents.create.mutationOptions({
-		onSuccess: (document) => cacheActions(queryClient).saved(document),
-	});
-export const updateDocumentMutationOptions = (queryClient: QueryClient) =>
-	orpc.documents.update.mutationOptions({
-		onSuccess: (document) => cacheActions(queryClient).saved(document),
-	});
-export const duplicateDocumentMutationOptions = (queryClient: QueryClient) =>
-	orpc.documents.duplicate.mutationOptions({
-		onSuccess: () => cacheActions(queryClient).listChanged(),
-	});
-export const removeDocumentMutationOptions = (queryClient: QueryClient) =>
-	orpc.documents.remove.mutationOptions({
-		onSuccess: (document) =>
-			cacheActions(queryClient).removed(document.id, document.type),
-	});

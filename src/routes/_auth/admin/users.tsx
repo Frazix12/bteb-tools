@@ -1,3 +1,4 @@
+import { useConvex } from "@convex-dev/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import { useState } from "react";
@@ -15,7 +16,7 @@ import {
 import { getAdminBootstrapEmail } from "#/features/admin/bootstrap-admin-email";
 import { useAdminMutation } from "#/features/admin/use-admin-mutation";
 import { UsersPanel } from "#/features/admin/users-panel";
-import { orpc } from "#/orpc/client";
+import { api } from "../../../../convex/_generated/api";
 
 export const Route = createFileRoute("/_auth/admin/users")({
 	loader: usersLoader,
@@ -29,10 +30,11 @@ export async function usersLoader() {
 function UsersRoute() {
 	const { bootstrapEmail } = useLoaderData({ from: "/_auth/admin/users" });
 	const [page, setPage] = useState(1);
+	const convex = useConvex();
 	const query = useQuery(adminUsersOptions(page));
 	const action = useAdminMutation({
 		mutationFn: (input: { userId: string; role: "user" | "admin" }) =>
-			orpc.admin.users.setRole.call(input),
+			convex.mutation(api.admin.setUserRole, input),
 		invalidate: async (client) => {
 			await Promise.all([
 				invalidateAdminUsers(client),

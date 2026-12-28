@@ -13,8 +13,8 @@ import {
 } from "#/components/ui/card";
 import { SignInAction } from "#/features/auth/sign-in-action";
 import { AutofillDialog } from "#/features/autofill/autofill-dialog";
-import { autofillExtractMutationOptions } from "#/features/autofill/queries";
-import type { CoverPageData } from "#/orpc/schemas/document";
+import { useAutofillExtractMutationOptions } from "#/features/autofill/queries";
+import type { CoverPageData } from "#/features/documents/schema";
 import { CoverPageForm } from "./cover-page-form";
 import { CoverPagePreview } from "./cover-page-preview";
 import { readLogo } from "./read-logo";
@@ -39,7 +39,7 @@ export function CoverPageEditor({
 	signInRedirect,
 }: Props) {
 	const form = useForm({ defaultValues: initialData });
-	const autofill = useMutation(autofillExtractMutationOptions());
+	const autofill = useMutation(useAutofillExtractMutationOptions());
 	const data = useStore(form.store, (state) => state.values);
 	const [message, setMessage] = useState<string | null>(null);
 	const initial = useRef(JSON.stringify(initialData));

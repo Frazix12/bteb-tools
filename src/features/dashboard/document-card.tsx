@@ -16,8 +16,8 @@ export interface DocumentSummary {
 	id: string;
 	type: DocumentType;
 	title: string;
-	createdAt: Date;
-	updatedAt: Date;
+	createdAt: Date | number;
+	updatedAt: Date | number;
 }
 
 const labels: Record<DocumentType, string> = {

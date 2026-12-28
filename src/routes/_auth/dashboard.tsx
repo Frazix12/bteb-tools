@@ -1,40 +1,65 @@
+import { useConvex } from "@convex-dev/react-query";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { requireSession } from "#/features/auth/require-session";
 import { DashboardView } from "#/features/dashboard/dashboard-view";
 import {
+	documentCacheActions,
 	documentListOptions,
-	duplicateDocumentMutationOptions,
-	removeDocumentMutationOptions,
 } from "#/features/documents/queries";
+import { errorMessage, normalizeConvexError } from "#/lib/convex-error";
+import { api } from "../../../convex/_generated/api";
 
 export const Route = createFileRoute("/_auth/dashboard")({
 	beforeLoad: ({ location }) => requireSession(location.href),
 	component: Dashboard,
 });
 
-function errorMessage(error: unknown, fallback: string) {
-	return error instanceof Error && error.message ? error.message : fallback;
+function fallbackErrorMessage(error: unknown, fallback: string) {
+	return errorMessage(error, fallback);
 }
 
 function Dashboard() {
 	const queryClient = useQueryClient();
+	const convex = useConvex();
+	const cache = documentCacheActions(queryClient);
 	const documentsQuery = useQuery(documentListOptions());
-	const duplicate = useMutation(duplicateDocumentMutationOptions(queryClient));
-	const remove = useMutation(removeDocumentMutationOptions(queryClient));
+	const duplicate = useMutation({
+		mutationFn: async (input: { id: string }) => {
+			try {
+				return await convex.mutation(api.documents.duplicate, input);
+			} catch (error) {
+				throw normalizeConvexError(error);
+			}
+		},
+		onSuccess: () => cache.listChanged(),
+	});
+	const remove = useMutation({
+		mutationFn: async (input: { id: string }) => {
+			try {
+				return await convex.mutation(api.documents.remove, input);
+			} catch (error) {
+				throw normalizeConvexError(error);
+			}
+		},
+		onSuccess: (document) => cache.removed(document.id, document.type),
+	});
 	const actionError = duplicate.error ?? remove.error;
 
 	return (
 		<DashboardView
 			actionError={
 				actionError
-					? errorMessage(actionError, "The document action failed.")
+					? fallbackErrorMessage(actionError, "The document action failed.")
 					: null
 			}
 			documents={documentsQuery.data ?? []}
 			error={
 				documentsQuery.error
-					? errorMessage(documentsQuery.error, "Documents could not be loaded.")
+					? fallbackErrorMessage(
+							documentsQuery.error,
+							"Documents could not be loaded.",
+						)
 					: null
 			}
 			isLoading={documentsQuery.isLoading}

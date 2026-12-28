@@ -43,11 +43,3 @@ export function createAiUsageRepository(
 		},
 	};
 }
-
-export const drizzleAiUsageRepository = createAiUsageRepository(async (row) => {
-	const [{ db }, { aiUsageEvent }] = await Promise.all([
-		import("#/db"),
-		import("#/db/schema"),
-	]);
-	await db.insert(aiUsageEvent).values(row);
-});

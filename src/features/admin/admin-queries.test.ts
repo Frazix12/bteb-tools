@@ -1,26 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
 
-const keys = {
-	users: ["users"],
-	usage: ["usage"],
-	documents: ["documents"],
-	summary: ["summary"],
-};
-vi.mock("#/orpc/client", () => ({
-	orpc: {
-		admin: {
-			users: { list: { key: () => keys.users, queryOptions: vi.fn() } },
-			usage: { summary: { key: () => keys.usage, queryOptions: vi.fn() } },
-			data: {
-				listDocuments: { key: () => keys.documents, queryOptions: vi.fn() },
-				summary: { key: () => keys.summary, queryOptions: vi.fn() },
-			},
-			presets: { list: { key: vi.fn(), queryOptions: vi.fn() } },
-			aiKeys: { list: { key: vi.fn(), queryOptions: vi.fn() } },
-		},
-	},
-}));
-
 import {
 	invalidateAdminDocuments,
 	invalidateAdminSummary,
@@ -30,10 +9,14 @@ import {
 
 describe("targeted admin invalidation", () => {
 	test.each([
-		["users", invalidateAdminUsers, keys.users],
-		["usage", invalidateAdminUsage, keys.usage],
-		["documents", invalidateAdminDocuments, keys.documents],
-		["summary", invalidateAdminSummary, keys.summary],
+		["users", invalidateAdminUsers, ["convexQuery", "admin:listUsers"]],
+		["usage", invalidateAdminUsage, ["convexQuery", "admin:usageSummary"]],
+		[
+			"documents",
+			invalidateAdminDocuments,
+			["convexQuery", "admin:listDocuments"],
+		],
+		["summary", invalidateAdminSummary, ["convexQuery", "admin:dataSummary"]],
 	] as const)("invalidates only %s", async (_, invalidate, queryKey) => {
 		const queryClient = { invalidateQueries: vi.fn(async () => undefined) };
 		await invalidate(queryClient as never);

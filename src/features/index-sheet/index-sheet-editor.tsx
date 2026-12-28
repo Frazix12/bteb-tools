@@ -14,8 +14,8 @@ import {
 } from "#/components/ui/card";
 import { SignInAction } from "#/features/auth/sign-in-action";
 import { AutofillDialog } from "#/features/autofill/autofill-dialog";
-import { autofillExtractMutationOptions } from "#/features/autofill/queries";
-import type { IndexSheetData } from "#/orpc/schemas/document";
+import { useAutofillExtractMutationOptions } from "#/features/autofill/queries";
+import type { IndexSheetData } from "#/features/documents/schema";
 
 import { IndexSheetForm } from "./index-sheet-form";
 import { IndexSheetPreview } from "./index-sheet-preview";
@@ -48,7 +48,7 @@ export function IndexSheetEditor({
 	signInRedirect,
 }: Props) {
 	const form = useForm({ defaultValues: initialData });
-	const autofill = useMutation(autofillExtractMutationOptions());
+	const autofill = useMutation(useAutofillExtractMutationOptions());
 	const data = useStore(form.store, (state) => state.values);
 	const [rowDraft, setRowDraft] = useState(blankRow);
 	const [editingIndex, setEditingIndex] = useState<number | null>(null);
