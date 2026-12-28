@@ -64,7 +64,8 @@ Production uses the Convex production deployment (`jovial-iguana-932`) and the
 Vercel project `bteb-tool`. `vercel.json` runs `bunx convex deploy --cmd 'bun run build'`
 so each production build deploys the Convex functions before building the app.
 
-Set these variables in the Vercel Production environment:
+Vercel Production mirrors all variables from `.env.local` with production
+values (the dev-only `CONVEX_DEPLOYMENT` is replaced by `CONVEX_DEPLOY_KEY`):
 
 ```env
 CONVEX_DEPLOY_KEY=... # production deploy key from `bunx convex deployment token create vercel-prod --prod`
@@ -72,12 +73,20 @@ VITE_CONVEX_URL=https://jovial-iguana-932.convex.cloud
 VITE_CONVEX_SITE_URL=https://jovial-iguana-932.convex.site
 VITE_APP_TITLE=BTEB Sheet Generator
 VITE_SITE_URL=https://bteb-tool-code-with-frazixs-projects.vercel.app
+SITE_URL=https://bteb-tool-code-with-frazixs-projects.vercel.app
+BETTER_AUTH_SECRET=...
 BOOTSTRAP_ADMIN_EMAIL=frazixgaming22@gmail.com
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+GEMINI_API_KEY=...
+GEMINI_MODEL=gemini-3.1-flash-lite
+AI_KEY_ENCRYPTION_SECRET=...
 ```
 
 The server-side secrets and settings (Better Auth, Google OAuth, Gemini, and AI
 key encryption) are configured on the Convex production deployment with
-`bunx convex env set KEY VALUE --prod`; `SITE_URL` there must be
+`bunx convex env set KEY VALUE --prod`, which is the source of truth for Convex
+functions; keep the Vercel copies in sync when rotating them. `SITE_URL` must be
 `https://bteb-tool-code-with-frazixs-projects.vercel.app`. Register
 `https://bteb-tool-code-with-frazixs-projects.vercel.app/api/auth/callback/google`
 as an authorized Google OAuth redirect URI as well. After deploying to a fresh

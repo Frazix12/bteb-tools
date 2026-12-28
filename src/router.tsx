@@ -7,7 +7,6 @@ import { routeTree } from "./routeTree.gen";
 export function getRouter() {
 	const convexQueryClient = new ConvexQueryClient(
 		import.meta.env.VITE_CONVEX_URL,
-		{ expectAuth: true },
 	);
 	const queryClient = new QueryClient({
 		defaultOptions: {

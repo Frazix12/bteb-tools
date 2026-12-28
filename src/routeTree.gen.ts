@@ -9,34 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VisualFixturesRouteImport } from './routes/visual-fixtures'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthPresetsRouteImport } from './routes/_auth/presets'
-import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
+import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as VisualFixturesRouteImport } from './routes/visual-fixtures'
 import { Route as AuthAdminRouteImport } from './routes/_auth/admin'
+import { Route as AuthDashboardRouteImport } from './routes/_auth/dashboard'
+import { Route as AuthPresetsRouteImport } from './routes/_auth/presets'
 import { Route as AuthAdminIndexRouteImport } from './routes/_auth/admin/index'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as AuthIndexSheetNewRouteImport } from './routes/_auth/index-sheet/new'
-import { Route as AuthIndexSheetIdRouteImport } from './routes/_auth/index-sheet/$id'
-import { Route as AuthCoverPageNewRouteImport } from './routes/_auth/cover-page/new'
-import { Route as AuthCoverPageIdRouteImport } from './routes/_auth/cover-page/$id'
-import { Route as AuthAdminUsersRouteImport } from './routes/_auth/admin/users'
-import { Route as AuthAdminUsageRouteImport } from './routes/_auth/admin/usage'
-import { Route as AuthAdminPresetsRouteImport } from './routes/_auth/admin/presets'
-import { Route as AuthAdminDocumentsRouteImport } from './routes/_auth/admin/documents'
 import { Route as AuthAdminAiKeysRouteImport } from './routes/_auth/admin/ai-keys'
+import { Route as AuthAdminDocumentsRouteImport } from './routes/_auth/admin/documents'
+import { Route as AuthAdminPresetsRouteImport } from './routes/_auth/admin/presets'
+import { Route as AuthAdminUsageRouteImport } from './routes/_auth/admin/usage'
+import { Route as AuthAdminUsersRouteImport } from './routes/_auth/admin/users'
+import { Route as AuthCoverPageIdRouteImport } from './routes/_auth/cover-page/$id'
+import { Route as AuthCoverPageNewRouteImport } from './routes/_auth/cover-page/new'
+import { Route as AuthIndexSheetIdRouteImport } from './routes/_auth/index-sheet/$id'
+import { Route as AuthIndexSheetNewRouteImport } from './routes/_auth/index-sheet/new'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
-const VisualFixturesRoute = VisualFixturesRouteImport.update({
-  id: '/visual-fixtures',
-  path: '/visual-fixtures',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -44,18 +43,19 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/_auth',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const VisualFixturesRoute = VisualFixturesRouteImport.update({
+  id: '/visual-fixtures',
+  path: '/visual-fixtures',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthPresetsRoute = AuthPresetsRouteImport.update({
-  id: '/presets',
-  path: '/presets',
+const AuthAdminRoute = AuthAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthDashboardRoute = AuthDashboardRouteImport.update({
@@ -63,9 +63,9 @@ const AuthDashboardRoute = AuthDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthRoute,
 } as any)
-const AuthAdminRoute = AuthAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AuthPresetsRoute = AuthPresetsRouteImport.update({
+  id: '/presets',
+  path: '/presets',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthAdminIndexRoute = AuthAdminIndexRouteImport.update({
@@ -73,44 +73,9 @@ const AuthAdminIndexRoute = AuthAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthAdminRoute,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthIndexSheetNewRoute = AuthIndexSheetNewRouteImport.update({
-  id: '/index-sheet/new',
-  path: '/index-sheet/new',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthIndexSheetIdRoute = AuthIndexSheetIdRouteImport.update({
-  id: '/index-sheet/$id',
-  path: '/index-sheet/$id',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthCoverPageNewRoute = AuthCoverPageNewRouteImport.update({
-  id: '/cover-page/new',
-  path: '/cover-page/new',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthCoverPageIdRoute = AuthCoverPageIdRouteImport.update({
-  id: '/cover-page/$id',
-  path: '/cover-page/$id',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthAdminUsersRoute = AuthAdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AuthAdminRoute,
-} as any)
-const AuthAdminUsageRoute = AuthAdminUsageRouteImport.update({
-  id: '/usage',
-  path: '/usage',
-  getParentRoute: () => AuthAdminRoute,
-} as any)
-const AuthAdminPresetsRoute = AuthAdminPresetsRouteImport.update({
-  id: '/presets',
-  path: '/presets',
+const AuthAdminAiKeysRoute = AuthAdminAiKeysRouteImport.update({
+  id: '/ai-keys',
+  path: '/ai-keys',
   getParentRoute: () => AuthAdminRoute,
 } as any)
 const AuthAdminDocumentsRoute = AuthAdminDocumentsRouteImport.update({
@@ -118,10 +83,45 @@ const AuthAdminDocumentsRoute = AuthAdminDocumentsRouteImport.update({
   path: '/documents',
   getParentRoute: () => AuthAdminRoute,
 } as any)
-const AuthAdminAiKeysRoute = AuthAdminAiKeysRouteImport.update({
-  id: '/ai-keys',
-  path: '/ai-keys',
+const AuthAdminPresetsRoute = AuthAdminPresetsRouteImport.update({
+  id: '/presets',
+  path: '/presets',
   getParentRoute: () => AuthAdminRoute,
+} as any)
+const AuthAdminUsageRoute = AuthAdminUsageRouteImport.update({
+  id: '/usage',
+  path: '/usage',
+  getParentRoute: () => AuthAdminRoute,
+} as any)
+const AuthAdminUsersRoute = AuthAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AuthAdminRoute,
+} as any)
+const AuthCoverPageIdRoute = AuthCoverPageIdRouteImport.update({
+  id: '/cover-page/$id',
+  path: '/cover-page/$id',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthCoverPageNewRoute = AuthCoverPageNewRouteImport.update({
+  id: '/cover-page/new',
+  path: '/cover-page/new',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthIndexSheetIdRoute = AuthIndexSheetIdRouteImport.update({
+  id: '/index-sheet/$id',
+  path: '/index-sheet/$id',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthIndexSheetNewRoute = AuthIndexSheetNewRouteImport.update({
+  id: '/index-sheet/new',
+  path: '/index-sheet/new',
+  getParentRoute: () => AuthRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -259,25 +259,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/visual-fixtures': {
-      id: '/visual-fixtures'
-      path: '/visual-fixtures'
-      fullPath: '/visual-fixtures'
-      preLoaderRoute: typeof VisualFixturesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth': {
@@ -287,18 +273,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/presets': {
-      id: '/_auth/presets'
-      path: '/presets'
-      fullPath: '/presets'
-      preLoaderRoute: typeof AuthPresetsRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visual-fixtures': {
+      id: '/visual-fixtures'
+      path: '/visual-fixtures'
+      fullPath: '/visual-fixtures'
+      preLoaderRoute: typeof VisualFixturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/admin': {
+      id: '/_auth/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthAdminRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/dashboard': {
@@ -308,11 +308,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthDashboardRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_auth/admin': {
-      id: '/_auth/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthAdminRouteImport
+    '/_auth/presets': {
+      id: '/_auth/presets'
+      path: '/presets'
+      fullPath: '/presets'
+      preLoaderRoute: typeof AuthPresetsRouteImport
       parentRoute: typeof AuthRoute
     }
     '/_auth/admin/': {
@@ -322,60 +322,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAdminIndexRouteImport
       parentRoute: typeof AuthAdminRoute
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_auth/index-sheet/new': {
-      id: '/_auth/index-sheet/new'
-      path: '/index-sheet/new'
-      fullPath: '/index-sheet/new'
-      preLoaderRoute: typeof AuthIndexSheetNewRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/index-sheet/$id': {
-      id: '/_auth/index-sheet/$id'
-      path: '/index-sheet/$id'
-      fullPath: '/index-sheet/$id'
-      preLoaderRoute: typeof AuthIndexSheetIdRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/cover-page/new': {
-      id: '/_auth/cover-page/new'
-      path: '/cover-page/new'
-      fullPath: '/cover-page/new'
-      preLoaderRoute: typeof AuthCoverPageNewRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/cover-page/$id': {
-      id: '/_auth/cover-page/$id'
-      path: '/cover-page/$id'
-      fullPath: '/cover-page/$id'
-      preLoaderRoute: typeof AuthCoverPageIdRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/admin/users': {
-      id: '/_auth/admin/users'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AuthAdminUsersRouteImport
-      parentRoute: typeof AuthAdminRoute
-    }
-    '/_auth/admin/usage': {
-      id: '/_auth/admin/usage'
-      path: '/usage'
-      fullPath: '/admin/usage'
-      preLoaderRoute: typeof AuthAdminUsageRouteImport
-      parentRoute: typeof AuthAdminRoute
-    }
-    '/_auth/admin/presets': {
-      id: '/_auth/admin/presets'
-      path: '/presets'
-      fullPath: '/admin/presets'
-      preLoaderRoute: typeof AuthAdminPresetsRouteImport
+    '/_auth/admin/ai-keys': {
+      id: '/_auth/admin/ai-keys'
+      path: '/ai-keys'
+      fullPath: '/admin/ai-keys'
+      preLoaderRoute: typeof AuthAdminAiKeysRouteImport
       parentRoute: typeof AuthAdminRoute
     }
     '/_auth/admin/documents': {
@@ -385,12 +336,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAdminDocumentsRouteImport
       parentRoute: typeof AuthAdminRoute
     }
-    '/_auth/admin/ai-keys': {
-      id: '/_auth/admin/ai-keys'
-      path: '/ai-keys'
-      fullPath: '/admin/ai-keys'
-      preLoaderRoute: typeof AuthAdminAiKeysRouteImport
+    '/_auth/admin/presets': {
+      id: '/_auth/admin/presets'
+      path: '/presets'
+      fullPath: '/admin/presets'
+      preLoaderRoute: typeof AuthAdminPresetsRouteImport
       parentRoute: typeof AuthAdminRoute
+    }
+    '/_auth/admin/usage': {
+      id: '/_auth/admin/usage'
+      path: '/usage'
+      fullPath: '/admin/usage'
+      preLoaderRoute: typeof AuthAdminUsageRouteImport
+      parentRoute: typeof AuthAdminRoute
+    }
+    '/_auth/admin/users': {
+      id: '/_auth/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthAdminUsersRouteImport
+      parentRoute: typeof AuthAdminRoute
+    }
+    '/_auth/cover-page/$id': {
+      id: '/_auth/cover-page/$id'
+      path: '/cover-page/$id'
+      fullPath: '/cover-page/$id'
+      preLoaderRoute: typeof AuthCoverPageIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/cover-page/new': {
+      id: '/_auth/cover-page/new'
+      path: '/cover-page/new'
+      fullPath: '/cover-page/new'
+      preLoaderRoute: typeof AuthCoverPageNewRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/index-sheet/$id': {
+      id: '/_auth/index-sheet/$id'
+      path: '/index-sheet/$id'
+      fullPath: '/index-sheet/$id'
+      preLoaderRoute: typeof AuthIndexSheetIdRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/index-sheet/new': {
+      id: '/_auth/index-sheet/new'
+      path: '/index-sheet/new'
+      fullPath: '/index-sheet/new'
+      preLoaderRoute: typeof AuthIndexSheetNewRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
